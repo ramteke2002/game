@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+/* 💖 Thin Neon Heart Outline */
+.neon-heart{
+    position:relative;
+    width:110px;
+    height:110px;
+    border:3px solid #ff0055;
+    transform:rotate(-45deg);
+    margin:25px auto;
+    animation:colorChange 3s infinite, pulse 1.6s infinite;
+    box-shadow:0 0 15px currentColor,0 0 30px currentColor;
+}
+
+.neon-heart::before,
+.neon-heart::after{
+    content:"";
+    position:absolute;
+    width:110px;
+    height:110px;
+    border:3px solid currentColor;
+    border-radius:50%;
+    box-shadow:0 0 15px currentColor,0 0 30px currentColor;
+}
+
+.neon-heart::before{
+    top:-55px;
+    left:0;
+}
+
+.neon-heart::after{
+    left:55px;
+    top:0;
+}
+
+/* Neon color changing */
+@keyframes colorChange{
+    0%{ color:#ff0055; }
+    25%{ color:#ff66cc; }
+    50%{ color:#00ffff; }
+    75%{ color:#ffff00; }
+    100%{ color:#ff0055; }
+}
+
+@keyframes pulse{
+    0%{ transform:rotate(-45deg) scale(1); }
+    50%{ transform:rotate(-45deg) scale(1.08); }
+    100%{ transform:rotate(-45deg) scale(1); }
+}
+
+h1{
+    color:#ff66cc;
+}
+
+#nameMessage{
+    color:#ff99cc;
+    font-size:22px;
+    display:none;
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(20px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+/* Buttons */
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:#ff0055;
+    color:white;
+    box-shadow:0 0 15px #ff0055;
+}
+
+#noBtn{
+    background:gray;
+    color:white;
+    position:absolute;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:float 5s linear infinite;
+}
+
+@keyframes float{
+    from{ transform:translateY(100vh); }
+    to{ transform:translateY(-10vh); }
+}
+
+/* Roses */
+.rose{
+    position:absolute;
+    font-size:22px;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    from{ transform:translateY(-10vh); }
+    to{ transform:translateY(110vh); }
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    animation:explode 1s forwards;
+}
+
+@keyframes explode{
+    from{ transform:scale(1); opacity:1; }
+    to{ transform:scale(7); opacity:0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Aishwarya Will You Be My Valentine? ❤️</h1>
+
+<div class="neon-heart"></div>
+
+<div id="nameMessage"></div>
+
+<button id="yesBtn" onclick="yesClick()">Yes 💖</button>
+<button id="noBtn" ontouchstart="moveButton()" onmouseover="moveButton()">No 😢</button>
+
+</div>
+
+<script>
+
+let herName="Aishu";
+let fireworksStarted=false; // prevents multiple intervals
+
+function yesClick(){
+
+    document.getElementById("nameMessage").innerHTML =
+    "Yay "+herName+" ❤️ You Made Me Happiest Person 🥰";
+
+    document.getElementById("nameMessage").style.display="block";
+
+    if(!fireworksStarted){
+        startFireworks();
+        fireworksStarted=true;
+    }
+}
+
+function startFireworks(){
+    setInterval(()=>{
+        let fire=document.createElement("div");
+        fire.classList.add("firework");
+
+        fire.style.left=Math.random()*window.innerWidth+"px";
+        fire.style.top=Math.random()*window.innerHeight+"px";
+        fire.style.background=randomColor();
+
+        document.body.appendChild(fire);
+        setTimeout(()=>fire.remove(),1000);
+    },250);
+}
+
+function randomColor(){
+    let colors=["#ff0055","#00ffff","#ffff00","#ff66cc","white"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+/* Moving NO button safely inside screen */
+function moveButton(){
+    let btn=document.getElementById("noBtn");
+
+    let maxX=window.innerWidth-100;
+    let maxY=window.innerHeight-50;
+
+    btn.style.left=Math.random()*maxX+"px";
+    btn.style.top=Math.random()*maxY+"px";
+}
+
+/* Floating Hearts */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.classList.add("heart");
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},300);
+
+/* Falling Roses */
+setInterval(()=>{
+    let rose=document.createElement("div");
+    rose.innerHTML="🌹";
+    rose.classList.add("rose");
+    rose.style.left=Math.random()*100+"vw";
+    document.body.appendChild(rose);
+    setTimeout(()=>rose.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
